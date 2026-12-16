@@ -1,0 +1,14 @@
+{
+  "name": "morichikawa-agent-skills",
+  "description": "Agent Skills for developer news research and news-style digest pages",
+  "owner": { "name": "morichikawa" },
+  "plugins": [
+    {
+      "name": "dev-news",
+      "source": "./",
+      "description": "Research development updates and turn them into a news-style HTML page",
+      "author": { "name": "morichikawa" },
+      "license": "MIT"
+    }
+  ]
+}
