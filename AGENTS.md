@@ -17,7 +17,7 @@
 ## One skill, one job
 - Each skill does one task and can be used alone or combined with others. Every `SKILL.md` has `## Input` and `## Output` sections, so the output of one can be the input of another.
 - When a request would put two jobs in one skill, make two skills. When it would copy part of an existing skill, use that skill instead.
-- Do not put a whole product (a news page, a schedule) into a skill. How skills combine for a product goes in `recipes/`, with a Japanese translation in `docs/ja/recipes/`.
+- A reusable job made of steps is a workflow skill (category `workflow`): it asks the user for every personal choice at setup and saves the answers as their settings; nothing personal is fixed in the skill. One person's answers, or one way to combine skills, goes in `recipes/` as an example, with a Japanese translation in `docs/ja/recipes/`.
 - Skills that pass data use Markdown blocks with English field names. Page parts use plain class names and read only the shared design tokens (`--ds-*`, listed in CONTRIBUTING.md) with plain fallbacks. Design-system skills define every shared token and never style a part's classes.
 - A skill with a script states the script's Content-Security-Policy hash in `SKILL.md` and in its translation. Change the script and the hash together.
 

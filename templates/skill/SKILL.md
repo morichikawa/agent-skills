@@ -2,7 +2,7 @@
 name: {{skill-name, same as the folder}}
 description: Use when {{the one task this skill does, and when to pick it}}.
 metadata:
-  category: {{research | writing | design | ui | dev | data | automation | life}}
+  category: {{research | writing | design | ui | workflow | dev | data | automation | life}}
 ---
 
 # {{Skill title}}
@@ -14,6 +14,7 @@ metadata:
 - **{{name}}** (optional): {{what it is}}. Default: {{default}}.
 
 ## Procedure
+<!-- A workflow also has a Setup section: ask the questions in references/setup-questions.md and save the answers in the format of references/settings.example.md. -->
 1. {{step}}
 
 ## Output

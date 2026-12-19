@@ -12,12 +12,19 @@ Every skill here is a **component**:
 - **Clear input and output.** Each `SKILL.md` has Input and Output sections, so one skill's output can be the next one's input.
 - **Works alone.** Copy any one folder and it works. Skills that fit together say so, but none requires another.
 - **Design in one place.** A design-system skill holds the tokens and rules of a look; page parts only read the shared token names, so the look can be swapped.
-- **Products are recipes.** Something built from several skills, with its schedule and layout, is written in `recipes/`, not inside a skill.
+- **Workflows ask, they don't assume.** A workflow skill holds the steps and principles of a bigger job. Anything that differs between people (topics, design, layout, schedule) it asks at setup and saves as the user's settings.
+- **Recipes are examples.** One person's answers, or one way to combine skills, are written in `recipes/`.
 - **Any area.** Skills from unrelated work live side by side, sorted by category.
 
 To add a skill or recipe, follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Skills by category
+
+### workflow: bigger jobs set up by asking you
+| Skill | Takes | Returns |
+| --- | --- | --- |
+| [update-digest](skills/update-digest/SKILL.md) | your answers to setup questions | a regularly refreshed page of updates on your topics, keeping the last few days |
+| [tool-radar](skills/tool-radar/SKILL.md) | your tools and what matters to you | switch candidates weighed on evidence, and a guide kept up to date |
 
 ### research: find, read and check information
 | Skill | Takes | Returns |
@@ -51,11 +58,20 @@ How skills combine into something bigger. Schedules, layouts and other product r
 
 | Recipe | Uses |
 | --- | --- |
-| [Dev updates](recipes/dev-updates.md): a page of development updates, refreshed three times a day, keeping one week | dev-sources, web-search, web-page-summary, fact-verify, info-digest, news-cards, fact-figure, html-page-shell, swipe-panels, card-sheet, drop-glass-style |
+| [Dev updates](recipes/dev-updates.md): example answers for following software development and LLM tools, three runs a day, one week kept | update-digest, tool-radar, and through them the research, ui and design skills |
+
+## Use with other AIs
+
+The skills are plain Markdown in the Agent Skills format, so any agent can use them:
+
+- **Agents that read skill folders** (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI and others): copy the folders, as below.
+- **Other assistants and agents:** give the agent the `SKILL.md` of the skill you want, plus its `references/` files when it asks for them, as instructions. For a workflow, start with "set up" and it will ask you its questions.
+
+Scheduling and publishing depend on what your agent can do. A workflow asks you and tells you what it can't do.
 
 ## Requirements
 
-Skills in `research` need an agent with web search or web fetch.
+Skills in `research` and `workflow` need an agent with web search or web fetch.
 
 ## Install
 
