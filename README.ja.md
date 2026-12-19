@@ -9,7 +9,7 @@ AI コーディングエージェント向けのスキル集です。[Agent Skil
 | スキル | できること |
 | --- | --- |
 | [dev-updates-research](skills/dev-updates-research/SKILL.md)（[日本語訳](docs/ja/dev-updates-research.md)） | 開発まわりの最新情報（ツール、言語、クラウド、AI、Web3、セキュリティなど）を調べ、確認済みの項目リストにまとめる |
-| [dev-news-page](skills/dev-news-page/SKILL.md)（[日本語訳](docs/ja/dev-news-page.md)） | 項目リストを、項目ごとの図が付いたニュースアプリ風の HTML ページにする |
+| [dev-news-page](skills/dev-news-page/SKILL.md)（[日本語訳](docs/ja/dev-news-page.md)） | 項目リストを、項目ごとの図が付いた、横スワイプで読めるニュースアプリ風の HTML ページにする |
 
 ## 2つのスキルの関係
 

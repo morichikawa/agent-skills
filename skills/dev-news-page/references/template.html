@@ -1,75 +1,100 @@
 <!doctype html>
-<html lang="{{lang}}">
+<html lang="{{lang}}" data-close="{{close label}}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-gPE+N03/rSt7DZV2A9CcMVfXGR7cfFJhH2/i0vjIX6A='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{{title}} - {{date}}</title>
 <style>
-:root {
-  color-scheme: light dark;
-  --bg: #f4f5f7; --card: #ffffff; --text: #16181d; --muted: #5b6270;
-  --line: #dfe2e8; --accent: #1558d6; --code: #f0f2f6;
-  --new: #0f6b3a; --action: #b3261e; --follow: #6b4ea0; --on-flag: #ffffff;
-  --add: #dcf3e3; --del: #fbe0de;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101215; --card: #1a1d22; --text: #e8eaee; --muted: #a3aab8;
-    --line: #2d323b; --accent: #8ab4ff; --code: #12151a;
-    --new: #7fd6a4; --action: #ffaaa2; --follow: #cbb5f5; --on-flag: #101215;
-    --add: #16381f; --del: #47201d;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-padding-top: 4rem; }
-body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65;
-  font-family: system-ui, sans-serif; overflow-wrap: anywhere; }
-a { color: var(--accent); }
-header, main { max-width: 44rem; margin-inline: auto; padding-inline: 1rem; }
-header { padding-block: 1rem .5rem; }
-h1 { font-size: 1.4rem; margin: 0; }
-h2 { font-size: 1.15rem; margin: 2rem 0 .75rem; border-inline-start: 4px solid var(--accent); padding-inline-start: .5rem; }
-h3 { font-size: 1.05rem; margin: .25rem 0; line-height: 1.45; }
-.date { color: var(--muted); font-size: .85rem; margin: 0; }
-.tabs { position: sticky; top: 0; z-index: 1; background: var(--bg); border-block-end: 1px solid var(--line); }
-.tabs ul { display: flex; gap: .25rem; overflow-x: auto; list-style: none; margin: 0 auto; padding: .25rem 1rem; max-width: 44rem; }
-.tabs a { display: block; white-space: nowrap; padding: .6rem .8rem; text-decoration: none; color: var(--text); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; margin-block: .75rem; }
-.card.top { border-width: 2px; border-color: var(--accent); }
-.card.top h3 { font-size: 1.3rem; }
-.meta { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; font-size: .75rem; }
-.label, .flag { border-radius: 1rem; padding: 0 .6rem; }
-.label { border: 1px solid var(--line); color: var(--muted); }
-.flag { color: var(--on-flag); font-weight: 700; }
-.flag.new { background: var(--new); }
-.flag.action-needed { background: var(--action); }
-.flag.follow-up { background: var(--follow); }
-.flag.unverified { background: none; color: var(--muted); border: 1px dashed var(--muted); }
-summary { cursor: pointer; padding-block: .5rem; color: var(--accent); }
-.links { font-size: .85rem; padding-inline-start: 1.2rem; }
-figure { margin: .75rem 0; }
-figcaption { font-size: .8rem; color: var(--muted); }
-pre { background: var(--code); border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; overflow-x: auto; font-size: .8rem; overflow-wrap: normal; }
-.add { background: var(--add); } .del { background: var(--del); }
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
-th, td { border: 1px solid var(--line); padding: .35rem .5rem; text-align: start; }
-.flow { list-style: none; padding: 0; }
-.flow li { border: 1px solid var(--line); border-radius: .5rem; padding: .4rem .75rem; background: var(--code); }
-.flow li + li { margin-block-start: 1.4rem; position: relative; }
-.flow li + li::before { content: "\2193"; position: absolute; inset-block-start: -1.5rem; inset-inline-start: 1rem; color: var(--muted); }
-svg { max-width: 100%; height: auto; fill: none; stroke: currentColor; }
-svg text { fill: currentColor; stroke: none; font-size: 13px; }
+:root{color-scheme:light dark;interpolate-size:allow-keywords;
+  --g:light-dark(#0b3a46,#05171d);--g1:light-dark(rgba(42,212,196,.55),rgba(42,212,196,.32));--g2:light-dark(rgba(255,122,107,.45),rgba(255,122,107,.26));--g3:light-dark(rgba(79,107,255,.42),rgba(79,107,255,.28));
+  --card:light-dark(rgba(255,255,255,.88),rgba(14,40,48,.84));--card2:light-dark(rgba(255,255,255,.62),rgba(20,52,62,.6));--pool:light-dark(rgba(11,58,70,.07),rgba(0,0,0,.26));
+  --ink:light-dark(#0c2930,#e9f8f7);--sub:light-dark(#406872,#9fc6c9);--on:#f2fffd;--on2:rgba(242,255,253,.74);--line:light-dark(rgba(11,58,70,.16),rgba(255,255,255,.14));
+  --rim:light-dark(#fff,rgba(160,240,232,.35));--sh:rgba(0,20,26,.45);--sheet:light-dark(#f7fdfc,#0f2a32);
+  --red:#ff5a4a;--blue:#4f6bff;--green:#12a58a;--violet:#9a7cff;--aqua:#2ad4c4;--r:26px;
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077 20.4%,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+  --glass:0 6px 14px -8px var(--sh),inset 0 1px 0 var(--rim)}
+@supports not (transition-timing-function:linear(0,1)){:root{--spring:cubic-bezier(.34,1.56,.64,1)}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--g)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;display:flex;flex-direction:column;color:var(--on);line-height:1.7;overflow-wrap:anywhere;
+  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;background:radial-gradient(40% 35% at 12% 8%,var(--g1),transparent 70%),radial-gradient(38% 32% at 92% 30%,var(--g2),transparent 70%),radial-gradient(45% 38% at 18% 82%,var(--g3),transparent 70%),var(--g)}
+a{color:inherit}
+header,nav{flex:none}
+header{position:relative;overflow:hidden;height:clamp(118px,19dvh,190px);display:flex;flex-direction:column;justify-content:flex-end;padding:14px max(16px,calc((100% - 44rem)/2)) 12px}
+header h1{position:relative;font-size:clamp(28px,7.4vw,42px);line-height:1.05;margin:0;font-weight:800;max-width:12em}
+.date{position:relative;color:var(--on2);font-size:13px;margin:6px 0 0}
+.puff{position:absolute;inset:0;pointer-events:none}
+.puff svg{position:absolute;right:-24px;top:-46px;width:min(56vw,270px);height:auto;overflow:visible}
+.puff circle{transform-box:fill-box;transform-origin:center;animation:drift var(--t,9s) ease-in-out infinite alternate;will-change:transform}
+.puff .d1{--t:7s;--x:-46px;--y:30px}.puff .d2{--t:9s;--x:38px;--y:-26px}.puff .d3{--t:11s;--x:-30px;--y:-40px}.puff .d4{--t:8s;--x:52px;--y:34px}
+@keyframes drift{to{transform:translate(var(--x),var(--y)) scale(1.12)}}
+header.off .puff *{animation-play-state:paused}
+.tabs{background:light-dark(rgba(11,58,70,.55),rgba(5,23,29,.6));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid rgba(160,240,232,.35)}
+.tabs ul{position:relative;display:flex;gap:8px;overflow-x:auto;list-style:none;margin:0 auto;padding:12px 16px;max-width:44rem;scrollbar-width:none}
+.tabs a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(160,240,232,.4);transition:transform .55s var(--spring),color .3s}
+.tabs a:active{transform:scale(.88)}
+.tabs a.on{color:#04262c;background:transparent;border-color:transparent}
+.ink{position:absolute;left:0;top:0;height:100%;z-index:0;pointer-events:none;filter:url(#gooi)}
+.ink i,.ink b{position:absolute;top:12px;left:0;height:44px;background:linear-gradient(170deg,#9ff3e8,#2ad4c4);will-change:transform}
+.ink i{width:80px;border-radius:22px;transform-origin:left center}
+.ink b{width:44px;border-radius:50%;transform:scale(0)}
+a:focus-visible,summary:focus-visible,.card:focus-visible,button:focus-visible{outline:3px solid #ffd36e;outline-offset:3px}
+main{flex:1 1 auto;min-height:0;width:100%;max-width:44rem;margin:0 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+main>section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:12px 16px 48px}
+h2{font-size:22px;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";flex:none;width:20px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),transparent 45%),var(--aqua)}
+.card{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--rim);border-radius:var(--r);box-shadow:var(--glass);padding:18px;margin:16px 0}
+.card.top h3{font-size:21px}
+article.card{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s ease}
+article.card:active{background:light-dark(rgba(236,250,248,.94),rgba(22,58,68,.9))}
+@supports (animation-timeline:view()){.card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@keyframes rise{from{transform:translateY(26px) scale(.95)}to{transform:none}}
+h3{font-size:18px;line-height:1.45;margin:8px 0;font-weight:800}
+.one{margin:4px 0 0;font-weight:700}
+.js article.card>details{display:none}
+.js article.card .one::after{content:" \203A";color:var(--sub);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0;font-size:13px}
+.label,.flag{border-radius:999px;padding:2px 12px;font-weight:700}
+.label{background:color-mix(in srgb,var(--aqua) 20%,transparent);border:1px solid color-mix(in srgb,var(--aqua) 45%,transparent)}
+.flag{color:#fff}
+.flag.new{background:var(--blue)}.flag.action-needed{background:var(--red)}.flag.follow-up{background:var(--violet)}
+.flag.unverified{background:none;color:var(--sub);border:1px dashed var(--sub)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card2);border:1px solid var(--rim)}
+figure{margin:14px 0;padding:14px;background:var(--pool);border:1px solid var(--line);border-radius:22px}
+figcaption{font-size:13px;color:var(--sub);margin-top:8px}
+.links{font-size:13px;padding-inline-start:1.2rem}
+pre{background:var(--pool);border-radius:16px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5;overflow-wrap:normal;margin:0}
+.add{background:light-dark(rgba(18,165,138,.16),rgba(18,165,138,.24))}.del{background:light-dark(rgba(255,90,74,.16),rgba(255,90,74,.22))}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+.flow{list-style:none;padding:0;margin:0}
+.flow li{border:1px solid var(--line);border-radius:16px;padding:6px 12px;background:var(--card2)}
+.flow li+li{margin-block-start:1.4rem;position:relative}
+.flow li+li::before{content:"\2193";position:absolute;inset-block-start:-1.5rem;inset-inline-start:1rem;color:var(--sub)}
+.card svg{max-width:100%;height:auto;fill:none;stroke:currentColor}
+.card svg text{fill:currentColor;stroke:none;font-size:13px}
+.sheet{position:fixed;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet);color:var(--ink);padding:10px 18px 48px;-webkit-user-select:none;user-select:none}
+.sheet .x{position:sticky;top:0;float:right;z-index:1;min-height:44px;padding:0 18px;margin-left:10px;border-radius:999px;border:1px solid var(--line);background:light-dark(#fff,#163640);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sheet h3{font-size:21px;line-height:1.4}
+.sheet .one::after{content:none}
+@media (prefers-reduced-transparency:reduce){:root{--card:light-dark(#f4fbfa,#0f2a32);--card2:light-dark(#e6f4f2,#163640)}.tabs{backdrop-filter:none;background:var(--g)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
+  <div class="puff" aria-hidden="true"><svg viewBox="0 0 360 300"><defs><filter id="goo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter><filter id="gooi" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"/></filter><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8f5ea"/><stop offset="1" stop-color="#1fbfb0"/></linearGradient></defs><g filter="url(#goo)" fill="url(#gA)" opacity=".92"><circle class="d1" cx="230" cy="120" r="74"/><circle class="d2" cx="150" cy="170" r="46"/><circle class="d3" cx="290" cy="200" r="40"/><circle class="d4" cx="200" cy="230" r="26"/></g><g filter="url(#goo)" fill="#ff7a6b"><circle class="d4" cx="300" cy="70" r="20"/><circle class="d2" cx="320" cy="92" r="11"/></g></svg></div>
   <h1>{{title}}</h1>
   <p class="date">{{date}} / {{period}}</p>
 </header>
 
+<!-- One tab per panel, in the same order as the panels in <main>, href = the panel's id. -->
 <nav class="tabs" aria-label="{{genres label}}">
   <ul>
     <li><a href="#top">{{top label}}</a></li>
@@ -77,32 +102,34 @@ svg text { fill: currentColor; stroke: none; font-size: 13px; }
   </ul>
 </nav>
 
+<!-- Each direct child of <main> is one swipeable panel. -->
 <main>
   <section id="top">
     <h2>{{top story label}}</h2>
+    <!-- A card shows only meta, headline and a one-line conclusion. Everything else goes in <details>; tapping the card opens it full-panel. -->
     <article class="card top">
       <p class="meta"><span class="label">{{genre}}</span><span class="flag action-needed">{{Action needed}}</span></p>
       <h3>{{headline}}</h3>
-      <p>{{short summary}}</p>
-      <!-- Figure: call flow -->
-      <figure>
-        <ol class="flow"><li>{{step 1}}</li><li>{{step 2}}</li><li>{{step 3}}</li></ol>
-        <figcaption>{{caption}}</figcaption>
-      </figure>
+      <p class="one">{{one-line conclusion}}</p>
       <details>
         <summary>{{details label}}</summary>
+        <p>{{short summary}}</p>
+        <!-- Figure: call flow -->
+        <figure>
+          <ol class="flow"><li>{{step 1}}</li><li>{{step 2}}</li><li>{{step 3}}</li></ol>
+          <figcaption>{{caption}}</figcaption>
+        </figure>
         <p>{{what changed and why it matters}}</p>
+        <ul class="links">
+          <li>{{source label}}: <a href="{{https url}}" rel="noopener noreferrer">{{source title}}</a></li>
+          <li>{{reference label}}: <a href="{{https url}}" rel="noopener noreferrer">{{reference title}}</a></li>
+        </ul>
       </details>
-      <ul class="links">
-        <li>{{source label}}: <a href="{{https url}}" rel="noopener noreferrer">{{source title}}</a></li>
-        <li>{{reference label}}: <a href="{{https url}}" rel="noopener noreferrer">{{reference title}}</a></li>
-      </ul>
     </article>
-  </section>
-
-  <section class="card" aria-labelledby="summary-title">
-    <h3 id="summary-title">{{three-line summary label}}</h3>
-    <ol><li>{{line 1}}</li><li>{{line 2}}</li><li>{{line 3}}</li></ol>
+    <section class="card" aria-labelledby="summary-title">
+      <h3 id="summary-title">{{three-line summary label}}</h3>
+      <ol><li>{{line 1}}</li><li>{{line 2}}</li><li>{{line 3}}</li></ol>
+    </section>
   </section>
 
   <section id="genre-security">
@@ -110,50 +137,126 @@ svg text { fill: currentColor; stroke: none; font-size: 13px; }
     <article class="card">
       <p class="meta"><span class="label">{{genre}}</span><span class="flag new">{{New}}</span><span class="flag follow-up">{{Follow-up}}</span><span class="flag unverified">{{unverified}}</span></p>
       <h3>{{headline}}</h3>
-      <p>{{short summary}}</p>
-      <!-- Pick ONE figure per card. Examples below; delete the others. -->
-      <!-- diff -->
-      <figure>
-<pre><code><span class="del">- {{old line}}</span>
-<span class="add">+ {{new line}}</span></code></pre>
-        <figcaption>{{caption}}</figcaption>
-      </figure>
-      <!-- code example or pseudo-code -->
-      <figure><pre><code>{{code}}</code></pre><figcaption>{{caption}}</figcaption></figure>
-      <!-- file tree -->
-      <figure><pre><code>{{root}}/
-├── {{file}}
-└── {{file}}</code></pre><figcaption>{{caption}}</figcaption></figure>
-      <!-- comparison table -->
-      <figure class="table-wrap">
-        <table>
-          <tr><th scope="col">{{item}}</th><th scope="col">{{before}}</th><th scope="col">{{after}}</th></tr>
-          <tr><th scope="row">{{name}}</th><td>{{value}}</td><td>{{value}}</td></tr>
-        </table>
-        <figcaption>{{caption}}</figcaption>
-      </figure>
-      <!-- sequence diagram: keep the viewBox near 320 wide so text stays readable on phones -->
-      <figure>
-        <svg viewBox="0 0 320 150" role="img" aria-label="{{description}}">
-          <text x="60" y="16" text-anchor="middle">{{party A}}</text>
-          <text x="260" y="16" text-anchor="middle">{{party B}}</text>
-          <path d="M60 26V144M260 26V144" stroke-dasharray="4 4"/>
-          <path d="M60 64H260M250 58l10 6-10 6"/>
-          <text x="160" y="56" text-anchor="middle">{{request}}</text>
-          <path d="M260 118H60M70 112l-10 6 10 6"/>
-          <text x="160" y="110" text-anchor="middle">{{response}}</text>
-        </svg>
-        <figcaption>{{caption}}</figcaption>
-      </figure>
+      <p class="one">{{one-line conclusion}}</p>
       <details>
         <summary>{{details label}}</summary>
+        <p>{{short summary}}</p>
+        <!-- Pick ONE figure per card. Examples below; delete the others. -->
+        <!-- diff -->
+        <figure>
+<pre><code><span class="del">- {{old line}}</span>
+<span class="add">+ {{new line}}</span></code></pre>
+          <figcaption>{{caption}}</figcaption>
+        </figure>
+        <!-- code example or pseudo-code -->
+        <figure><pre><code>{{code}}</code></pre><figcaption>{{caption}}</figcaption></figure>
+        <!-- file tree -->
+        <figure><pre><code>{{root}}/
+├── {{file}}
+└── {{file}}</code></pre><figcaption>{{caption}}</figcaption></figure>
+        <!-- comparison table -->
+        <figure class="table-wrap">
+          <table>
+            <tr><th scope="col">{{item}}</th><th scope="col">{{before}}</th><th scope="col">{{after}}</th></tr>
+            <tr><th scope="row">{{name}}</th><td>{{value}}</td><td>{{value}}</td></tr>
+          </table>
+          <figcaption>{{caption}}</figcaption>
+        </figure>
+        <!-- sequence diagram: keep the viewBox near 320 wide so text stays readable on phones -->
+        <figure>
+          <svg viewBox="0 0 320 150" role="img" aria-label="{{description}}">
+            <text x="60" y="16" text-anchor="middle">{{party A}}</text>
+            <text x="260" y="16" text-anchor="middle">{{party B}}</text>
+            <path d="M60 26V144M260 26V144" stroke-dasharray="4 4"/>
+            <path d="M60 64H260M250 58l10 6-10 6"/>
+            <text x="160" y="56" text-anchor="middle">{{request}}</text>
+            <path d="M260 118H60M70 112l-10 6 10 6"/>
+            <text x="160" y="110" text-anchor="middle">{{response}}</text>
+          </svg>
+          <figcaption>{{caption}}</figcaption>
+        </figure>
         <p>{{what changed and why it matters}}</p>
+        <ul class="links">
+          <li>{{source label}}: <a href="{{https url}}" rel="noopener noreferrer">{{source title}}</a></li>
+        </ul>
       </details>
-      <ul class="links">
-        <li>{{source label}}: <a href="{{https url}}" rel="noopener noreferrer">{{source title}}</a></li>
-      </ul>
     </article>
   </section>
 </main>
+
+<!-- Do not edit this script: the Content-Security-Policy above allows it by its hash. -->
+<script>
+{
+const d=document,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+d.documentElement.classList.add('js');
+const hd=d.querySelector('header');
+if(hd&&'IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es)hd.classList.toggle('off',!e.isIntersecting)}).observe(hd);
+const mn=d.querySelector('main'),sc=d.querySelector('.tabs ul');
+const tabs=sc?[...sc.querySelectorAll('a[href^="#"]')]:[];
+if(mn&&sc&&tabs.length){
+  const panels=[...mn.children];
+  const tabOf=panels.map(p=>tabs.find(t=>t.getAttribute('href')==='#'+p.id)||null);
+  const ink=d.createElement('li');ink.className='ink';ink.setAttribute('aria-hidden','true');ink.innerHTML='<i></i><b></b>';sc.prepend(ink);
+  const pill=ink.querySelector('i'),drop=ink.querySelector('b');
+  const lr=t=>t?{l:t.offsetLeft,r:t.offsetLeft+t.offsetWidth}:null;
+  let on=-1,raf=0;
+  const draw=()=>{
+    raf=0;ink.style.width=sc.scrollWidth+'px';
+    const n=panels.length,w=mn.clientWidth||1,p=Math.max(0,Math.min(n-1,mn.scrollLeft/w));
+    const i=Math.min(n-1,Math.floor(p)),f=p-i,a=lr(tabOf[i])||lr(tabOf[Math.round(p)]),b=lr(tabOf[Math.min(i+1,n-1)])||a;
+    if(!a)return;
+    const dir=b.l>=a.l?1:-1,eo=1-(1-f)**2,ei=f*f,L=(x,y,k)=>x+(y-x)*k;
+    const left=dir>0?L(a.l,b.l,ei):L(a.l,b.l,eo),right=dir>0?L(a.r,b.r,eo):L(a.r,b.r,ei);
+    const k=still?0:Math.sin(Math.PI*f);
+    pill.style.width=(right-left)+'px';
+    pill.style.transform=`translateX(${left}px) scaleY(${1-.26*k})`;
+    drop.style.transform=`translateX(${(dir>0?left:right)-22-dir*14*k}px) scale(${.75*k})`;
+    const c=Math.round(p);
+    if(c!==on){on=c;tabs.forEach(t=>{const y=t===tabOf[c];t.classList.toggle('on',y);if(y)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});const t=tabOf[c];if(t)sc.scrollTo({left:t.offsetLeft-(sc.clientWidth-t.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+  };
+  const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  mn.addEventListener('scroll',ask,{passive:true});
+  tabs.forEach(t=>t.addEventListener('click',e=>{const i=panels.findIndex(p=>'#'+p.id===t.getAttribute('href'));if(i<0)return;e.preventDefault();closeCard();mn.scrollTo({left:i*mn.clientWidth,behavior:still?'auto':'smooth'})}));
+  const ro=new ResizeObserver(ask);ro.observe(mn);ro.observe(sc);
+  draw();
+}
+let sheet=null,from=null;
+const clip=(c,R)=>`inset(${Math.max(0,c.top-R.top)}px ${Math.max(0,R.right-c.right)}px ${Math.max(0,R.bottom-c.bottom)}px ${Math.max(0,c.left-R.left)}px round 26px)`;
+const fit=()=>{if(!sheet)return;const R=mn.getBoundingClientRect();Object.assign(sheet.style,{top:R.top+'px',left:R.left+'px',width:R.width+'px',height:R.height+'px'})};
+function closeCard(){
+  if(!sheet)return;const s=sheet,a=from;sheet=null;
+  const done=()=>{s.remove();a.style.visibility='';a.focus({preventScroll:true})};
+  if(still){done();return}
+  s.querySelector('.bd').animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'});
+  s.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:clip(a.getBoundingClientRect(),mn.getBoundingClientRect())}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=done;
+}
+const openCard=a=>{
+  if(sheet||!mn)return;
+  const s=d.createElement('div');s.className='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');
+  s.innerHTML='<button class="x" type="button"></button><div class="bd"></div>';
+  s.querySelector('.x').textContent=d.documentElement.dataset.close||'Close';
+  const bd=s.querySelector('.bd');bd.innerHTML=a.innerHTML;
+  bd.querySelectorAll('details').forEach(x=>{x.querySelector('summary')?.remove();x.replaceWith(...x.childNodes)});
+  let y0=null,t0=0,p0=null;
+  s.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const n=performance.now();if(p0&&n-t0<350&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])<40){p0=null;closeCard()}else{t0=n;p0=[e.clientX,e.clientY]}});
+  s.addEventListener('touchstart',e=>{y0=s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+  s.addEventListener('touchmove',e=>{if(y0!==null&&e.touches[0].clientY-y0>90){y0=null;closeCard()}},{passive:true});
+  sheet=s;from=a;fit();d.body.append(s);a.style.visibility='hidden';
+  s.querySelector('.x').addEventListener('click',closeCard);
+  s.querySelector('.x').focus({preventScroll:true});
+  if(!still){
+    s.animate([{clipPath:clip(a.getBoundingClientRect(),mn.getBoundingClientRect())},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:420,easing:'cubic-bezier(.25,.8,.25,1)'});
+    bd.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,delay:150,easing:'ease-out',fill:'backwards'});
+  }
+};
+if(mn){
+  mn.querySelectorAll('article.card').forEach(a=>{a.tabIndex=0});
+  mn.addEventListener('click',e=>{const a=e.target.closest('article.card');if(!a||e.target.closest('a,button,summary'))return;openCard(a)});
+  mn.addEventListener('keydown',e=>{const a=e.target.closest&&e.target.closest('article.card');if(a&&e.target===a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCard(a)}});
+}
+d.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+addEventListener('resize',fit);
+}
+</script>
 </body>
 </html>

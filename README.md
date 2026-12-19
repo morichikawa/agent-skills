@@ -9,7 +9,7 @@ Skills for AI coding agents, following the [Agent Skills](https://agentskills.io
 | Skill | What it does |
 | --- | --- |
 | [dev-updates-research](skills/dev-updates-research/SKILL.md) | Researches development updates (tools, languages, cloud, AI, Web3, security, ...) and compiles verified items |
-| [dev-news-page](skills/dev-news-page/SKILL.md) | Turns a list of items into a news-app style HTML page with a diagram per item |
+| [dev-news-page](skills/dev-news-page/SKILL.md) | Turns a list of items into a swipeable news-app style HTML page with a diagram per item |
 
 ## How the two fit together
 
