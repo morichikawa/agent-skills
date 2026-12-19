@@ -11,6 +11,12 @@
 
 構成ではなく見た目。どのページにも足せて、よく使う要素とほかのスキルの部品に見た目を付ける。
 
+## 入力
+どんな HTML ページでも。任意で、カードやセクションごとのアクセントの色。
+
+## 出力
+ページに足す CSS と、任意でヘッダーの HTML。
+
 ## 使い方
 1. [drop-glass.css](../../skills/drop-glass-style/references/drop-glass.css) をページの `<style>` に、部品の CSS の**あと**に入れる。
 2. ヘッダー（任意）: [header-drops.html](../../skills/drop-glass-style/references/header-drops.html) をページのヘッダーとして写し、タイトルとサブタイトルを入れる。

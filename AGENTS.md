@@ -1,5 +1,7 @@
 # Rules for agents working in this repository
 
+**This repository is a set of components.** Every skill does one job, states its input and output, and works alone or combined with others. Products built from skills go in `recipes/`, never inside a skill. Before adding or changing a skill, read the checklist in [CONTRIBUTING.md](CONTRIBUTING.md) and start new skills from `templates/skill/SKILL.md`.
+
 ## Language
 - Skill bodies (`skills/`) are written in English.
 - Japanese translations of each `SKILL.md` live in `docs/ja/<skill-name>.md`, and of each recipe in `docs/ja/recipes/`. Update the translation in the same change.
@@ -13,7 +15,8 @@
 - Do not use features that only one agent tool supports.
 
 ## One skill, one job
-- Each skill does one task and can be used alone or combined with others. It says its input and output plainly, so the output of one can be the input of another.
+- Each skill does one task and can be used alone or combined with others. Every `SKILL.md` has `## Input` and `## Output` sections, so the output of one can be the input of another.
+- When a request would put two jobs in one skill, make two skills. When it would copy part of an existing skill, use that skill instead.
 - Do not put a whole product (a news page, a schedule) into a skill. How skills combine for a product goes in `recipes/`, with a Japanese translation in `docs/ja/recipes/`.
 - Skills that pass data use Markdown blocks with English field names. Skills that make HTML use plain class names and CSS variables, so a style skill can change their look.
 - A skill with a script states the script's Content-Security-Policy hash in `SKILL.md` and in its translation. Change the script and the hash together.

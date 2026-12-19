@@ -33,4 +33,5 @@ Start from [shell.html](references/shell.html).
 - Every in-page link (`href="#..."`) points to an existing `id`.
 - Every script hash matches its script.
 
-Save the file where the user asks; otherwise in the current directory with a descriptive name, and report the path.
+## Output
+One HTML file. Save it where the user asks; otherwise in the current directory with a descriptive name, and report the path.

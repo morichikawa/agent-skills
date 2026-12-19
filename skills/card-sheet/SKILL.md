@@ -7,6 +7,12 @@ description: Use when cards on a page should show only a short face and open, on
 
 Turn any card with hidden details into a tappable card that opens a detail sheet.
 
+## Input
+Cards in the shape below, for example from `news-cards`, and the Close label in the page's language.
+
+## Output
+The CSS and script to add to the page, and the `data-close` attribute for `<html>`. The cards themselves do not change.
+
 ## Markup
 Any element with `class="card"` whose direct child is a `<details>`:
 

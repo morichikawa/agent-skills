@@ -7,6 +7,12 @@ description: Use when a page should have the "drop glass" look: clear glass card
 
 A look, not a layout. Add it to any page; it styles common elements and the parts of other skills.
 
+## Input
+Any HTML page, and optionally an accent colour per card or section.
+
+## Output
+The CSS to add to the page, and optionally the header markup.
+
 ## Use
 1. Put [drop-glass.css](references/drop-glass.css) in the page's `<style>`, **after** any component CSS.
 2. Optional header: copy [header-drops.html](references/header-drops.html) as the page's header and fill in the title and subtitle.

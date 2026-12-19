@@ -2,7 +2,18 @@
 
 [日本語](README.ja.md)
 
-Small skills for AI coding agents, following the [Agent Skills](https://agentskills.io/) open format. Each skill does one job, says what it takes and what it returns, and combines with the others like a component.
+Small skills for AI coding agents, following the [Agent Skills](https://agentskills.io/) open format.
+
+## How this repository is organised
+
+Every skill here is a **component**:
+
+- **One skill, one job.** Searching, summarizing a page, drawing a figure and giving a page its look are separate skills.
+- **Clear input and output.** Each `SKILL.md` has Input and Output sections, so one skill's output can be the next one's input.
+- **Works alone.** Copy any one folder and it works. Skills that fit together say so, but none requires another.
+- **Products are recipes.** Something built from several skills, with its schedule and layout, is written in `recipes/`, not inside a skill.
+
+To add a skill or recipe, follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Skills
 

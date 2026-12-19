@@ -7,6 +7,14 @@ description: Use when a page should show several sections as side-by-side panels
 
 Behaviour and layout for swipeable panels. It works with any content and any look.
 
+## Input
+- **Sections** of a page, each with a name for its tab.
+- **Indicator** (optional): `drop` for the liquid indicator, else a plain pill.
+- **Full screen** (optional).
+
+## Output
+The markup below filled with the sections, plus the CSS and script to add to the page.
+
 ## Markup
 ```html
 <nav class="panel-tabs" aria-label="{{label}}" data-ink="drop">
