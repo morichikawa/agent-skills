@@ -1,0 +1,19 @@
+/* swipe-panels: layout and behaviour only. A style skill may override the --panel-* variables and the tab look. */
+:root{--panel-max:44rem;--panel-tab-bg:transparent;--panel-tab-ink:light-dark(#1f6feb,#58a6ff);--panel-tab-on:#fff;--panel-tab-line:light-dark(rgba(0,0,0,.18),rgba(255,255,255,.22))}
+html.panels-full,html.panels-full body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.panels-full body{margin:0;display:flex;flex-direction:column}
+html.panels-full body>*{flex:none}
+html.panels-full body>.panels{flex:1 1 auto;min-height:0}
+.panel-tabs ul{position:relative;display:flex;gap:8px;overflow-x:auto;list-style:none;margin:0 auto;padding:12px 16px;max-width:var(--panel-max);scrollbar-width:none}
+.panel-tabs ul::-webkit-scrollbar{display:none}
+.panel-tabs a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;padding:8px 16px;border-radius:999px;text-decoration:none;color:inherit;border:1px solid var(--panel-tab-line);background:var(--panel-tab-bg);transition:color .3s}
+.panels-js .panel-tabs a.on{color:var(--panel-tab-on);background:transparent;border-color:transparent}
+.panel-ink{position:absolute;left:0;top:0;height:100%;z-index:0;pointer-events:none}
+.panel-tabs[data-ink=drop] .panel-ink{filter:url(#panel-goo)}
+.panel-ink i,.panel-ink b{position:absolute;top:12px;left:0;height:44px;background:var(--panel-tab-ink);will-change:transform}
+.panel-ink i{width:80px;border-radius:22px;transform-origin:left center}
+.panel-ink b{width:44px;border-radius:50%;transform:scale(0)}
+.panels{width:100%;max-width:var(--panel-max);margin:0 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.panels::-webkit-scrollbar{display:none}
+.panels>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;margin:0;padding:12px 16px 48px;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.panel-tabs a{transition:none}}

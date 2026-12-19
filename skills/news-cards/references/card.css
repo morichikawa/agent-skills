@@ -1,0 +1,9 @@
+/* news-cards: plain defaults. A style skill may restyle .label and .flag. */
+.card-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;font-size:13px}
+.card-meta time{opacity:.75}
+.label,.flag{border-radius:999px;padding:2px 10px;font-weight:700;border:1px solid currentColor}
+.flag.action-needed{color:#d1242f}.flag.new{color:#1f6feb}.flag.follow-up{color:#8250df}
+.flag.unverified{border-style:dashed;opacity:.8}
+.card .one{margin:4px 0 0;font-weight:700}
+.since{border-inline-start:3px solid currentColor;padding-inline-start:10px;margin:10px 0}
+.links{font-size:13px;padding-inline-start:1.2rem}

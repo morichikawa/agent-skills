@@ -2,26 +2,42 @@
 
 [日本語](README.ja.md)
 
-Skills for AI coding agents, following the [Agent Skills](https://agentskills.io/) open format.
+Small skills for AI coding agents, following the [Agent Skills](https://agentskills.io/) open format. Each skill does one job, says what it takes and what it returns, and combines with the others like a component.
 
 ## Skills
 
-| Skill | What it does |
-| --- | --- |
-| [dev-updates-research](skills/dev-updates-research/SKILL.md) | Researches development updates (tools, languages, cloud, AI, Web3, security, ...) and compiles verified items |
-| [dev-news-page](skills/dev-news-page/SKILL.md) | Turns a list of items into a news-app style HTML page with a diagram per item |
+### Gather information
+| Skill | Takes | Returns |
+| --- | --- | --- |
+| [web-search](skills/web-search/SKILL.md) | a topic, a period | candidate pages |
+| [web-page-summary](skills/web-page-summary/SKILL.md) | URLs | a faithful summary and key facts per page |
+| [fact-verify](skills/fact-verify/SKILL.md) | claims | verified / unverified / contradicted, with the source checked |
+| [info-digest](skills/info-digest/SKILL.md) | collected findings | grouped, ranked items with one-line conclusions, and an overview |
+| [dev-sources](skills/dev-sources/SKILL.md) | development genres, a watchlist | where to look and what to check per genre |
 
-## How the two fit together
+### Show it
+| Skill | Takes | Returns |
+| --- | --- | --- |
+| [news-cards](skills/news-cards/SKILL.md) | items | HTML cards: headline and conclusion, the rest folded |
+| [fact-figure](skills/fact-figure/SKILL.md) | confirmed facts | one small figure (code, diff, flow, sequence, tree, table, bars, timeline) |
+| [html-page-shell](skills/html-page-shell/SKILL.md) | content, component CSS and scripts | one safe, self-contained HTML file |
+| [drop-glass-style](skills/drop-glass-style/SKILL.md) | any page | the "drop glass" look: glass cards over deep water |
+| [swipe-panels](skills/swipe-panels/SKILL.md) | sections | side-by-side panels with tabs that follow the swipe |
+| [card-sheet](skills/card-sheet/SKILL.md) | cards with details | cards that open into a full detail view |
+
+## Recipes
+How skills combine into something bigger. The schedule and other product rules live here, not in the skills.
+
+- [Dev updates](recipes/dev-updates.md): a page of development updates, refreshed three times a day, keeping one week.
 
 ```
-watchlist (optional) ──▶ dev-updates-research ──▶ item list ──▶ dev-news-page ──▶ HTML
+dev-sources → web-search → web-page-summary → fact-verify → info-digest
+  → news-cards + fact-figure → html-page-shell + swipe-panels + card-sheet + drop-glass-style
 ```
-
-Each also works on its own.
 
 ## Requirements
 
-`dev-updates-research` needs an agent with web search or web fetch.
+`web-search`, `web-page-summary` and `fact-verify` need an agent with web search or web fetch.
 
 ## Install
 
@@ -29,10 +45,10 @@ Each also works on its own.
 
 ```
 /plugin marketplace add morichikawa/agent-skills
-/plugin install dev-news@morichikawa-agent-skills
+/plugin install components@morichikawa-agent-skills
 ```
 
-Skills are then available as `/dev-news:dev-updates-research` and `/dev-news:dev-news-page`.
+Skills are then available as `/components:<skill>`, for example `/components:web-search`. If you installed the earlier `dev-news` plugin, uninstall it.
 
 ### Codex CLI, Gemini CLI, Antigravity CLI and others (copy the folders)
 
@@ -44,17 +60,19 @@ mkdir -p ~/.agents/skills
 cp -r agent-skills/skills/. ~/.agents/skills/
 ```
 
-For a single project, copy into `<project>/.agents/skills/` instead. For other tools, copy into the skills folder that tool reads.
+Copy only the folders you want; each works on its own. For a single project, copy into `<project>/.agents/skills/` instead. For other tools, copy into the skills folder that tool reads.
 
 Google replaced Gemini CLI with Antigravity CLI for unpaid and Google One users in June 2026.
 
 ## Your watchlist (optional)
 
-Tell the agent which products you follow. Copy [the example](skills/dev-updates-research/references/watchlist.example.md) to `~/.config/dev-updates/watchlist.md` and edit it.
+Tell `dev-sources` which products you follow. Copy [the example](skills/dev-sources/references/watchlist.example.md) to `~/.config/dev-updates/watchlist.md` and edit it.
 
 ## Usage
 
-> Research this week's updates in AI coding tools and security, then make a news page.
+> Search for this week's news about local LLM runtimes, summarize the pages and verify the versions.
+
+> Make this page look like drop glass, with swipeable panels per section.
 
 ## License
 

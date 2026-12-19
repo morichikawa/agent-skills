@@ -1,12 +1,12 @@
 {
   "name": "morichikawa-agent-skills",
-  "description": "Agent Skills for developer news research and news-style digest pages",
+  "description": "Small Agent Skills that each do one job and combine like components: web research, summaries, verification, digests, news cards, figures, page shell, swipe panels, card sheets and the drop-glass look",
   "owner": { "name": "morichikawa" },
   "plugins": [
     {
-      "name": "dev-news",
+      "name": "components",
       "source": "./",
-      "description": "Research development updates and turn them into a news-style HTML page",
+      "description": "Single-purpose skills that combine like components",
       "author": { "name": "morichikawa" },
       "license": "MIT"
     }

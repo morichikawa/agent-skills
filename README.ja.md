@@ -2,26 +2,42 @@
 
 [English](README.md)
 
-AI コーディングエージェント向けのスキル集です。[Agent Skills](https://agentskills.io/) のオープン規格に沿っています。
+AI コーディングエージェント向けの小さなスキル集です。[Agent Skills](https://agentskills.io/) のオープン規格に沿っています。各スキルは1つの仕事をし、何を受け取って何を返すかがはっきりしていて、部品のようにほかのスキルと組み合わせられます。
 
 ## スキル一覧
 
-| スキル | できること |
-| --- | --- |
-| [dev-updates-research](skills/dev-updates-research/SKILL.md)（[日本語訳](docs/ja/dev-updates-research.md)） | 開発まわりの最新情報（ツール、言語、クラウド、AI、Web3、セキュリティなど）を調べ、確認済みの項目リストにまとめる |
-| [dev-news-page](skills/dev-news-page/SKILL.md)（[日本語訳](docs/ja/dev-news-page.md)） | 項目リストを、項目ごとの図が付いたニュースアプリ風の HTML ページにする |
+### 情報を集める
+| スキル | 受け取るもの | 返すもの |
+| --- | --- | --- |
+| [web-search](skills/web-search/SKILL.md)（[日本語訳](docs/ja/web-search.md)） | テーマ、期間 | 候補のページ |
+| [web-page-summary](skills/web-page-summary/SKILL.md)（[日本語訳](docs/ja/web-page-summary.md)） | URL | ページごとの正確な要約と大事な事実 |
+| [fact-verify](skills/fact-verify/SKILL.md)（[日本語訳](docs/ja/fact-verify.md)） | 主張 | 確認済み・未確認・食い違いと、確かめた情報源 |
+| [info-digest](skills/info-digest/SKILL.md)（[日本語訳](docs/ja/info-digest.md)） | 集めた情報 | 分けて順位づけした、一行の結論つきの項目と全体のまとめ |
+| [dev-sources](skills/dev-sources/SKILL.md)（[日本語訳](docs/ja/dev-sources.md)） | 開発の分野、見張りリスト | 分野ごとの見る場所と確かめること |
 
-## 2つのスキルの関係
+### 見せる
+| スキル | 受け取るもの | 返すもの |
+| --- | --- | --- |
+| [news-cards](skills/news-cards/SKILL.md)（[日本語訳](docs/ja/news-cards.md)） | 項目 | 見出しと結論だけを見せ、残りを折りたたむ HTML のカード |
+| [fact-figure](skills/fact-figure/SKILL.md)（[日本語訳](docs/ja/fact-figure.md)） | 確かな事実 | 小さな図1つ（コード、差分、流れ、やりとり、ツリー、表、棒、年表） |
+| [html-page-shell](skills/html-page-shell/SKILL.md)（[日本語訳](docs/ja/html-page-shell.md)） | 中身、部品の CSS とスクリプト | 安全で1ファイルで完結する HTML |
+| [drop-glass-style](skills/drop-glass-style/SKILL.md)（[日本語訳](docs/ja/drop-glass-style.md)） | どんなページでも | 「しずくガラス」の見た目: 深い水色の上のガラスのカード |
+| [swipe-panels](skills/swipe-panels/SKILL.md)（[日本語訳](docs/ja/swipe-panels.md)） | セクション | 横に並ぶ面と、スワイプに合わせて動くタブ |
+| [card-sheet](skills/card-sheet/SKILL.md)（[日本語訳](docs/ja/card-sheet.md)） | 詳細つきのカード | タップで全面の詳細が開くカード |
+
+## レシピ
+スキルを組み合わせて大きなものを作る方法。予定などの決まりはスキルではなく、ここに書きます。
+
+- [開発アップデート](recipes/dev-updates.md)（[日本語訳](docs/ja/recipes/dev-updates.md)）: 1日3回更新し、1週間分をためる開発アップデートのページ。
 
 ```
-候補一覧（任意） ──▶ dev-updates-research ──▶ 項目リスト ──▶ dev-news-page ──▶ HTML
+dev-sources → web-search → web-page-summary → fact-verify → info-digest
+  → news-cards + fact-figure → html-page-shell + swipe-panels + card-sheet + drop-glass-style
 ```
-
-それぞれ単独でも使えます。
 
 ## 必要なもの
 
-`dev-updates-research` には、Web 検索か Web ページの取得ができるエージェントが必要です。
+`web-search`、`web-page-summary`、`fact-verify` には、Web 検索か Web ページの取得ができるエージェントが必要です。
 
 ## 入れ方
 
@@ -29,10 +45,10 @@ AI コーディングエージェント向けのスキル集です。[Agent Skil
 
 ```
 /plugin marketplace add morichikawa/agent-skills
-/plugin install dev-news@morichikawa-agent-skills
+/plugin install components@morichikawa-agent-skills
 ```
 
-入れると `/dev-news:dev-updates-research` と `/dev-news:dev-news-page` として使えます。
+入れると `/components:<スキル名>` として使えます。例: `/components:web-search`。前の `dev-news` プラグインを入れていた場合は、アンインストールしてください。
 
 ### Codex CLI、Gemini CLI、Antigravity CLI など（フォルダをコピー）
 
@@ -44,17 +60,19 @@ mkdir -p ~/.agents/skills
 cp -r agent-skills/skills/. ~/.agents/skills/
 ```
 
-1つのプロジェクトだけで使う場合は、`<project>/.agents/skills/` にコピーします。ほかのツールでは、そのツールが読むスキル用フォルダにコピーします。
+使いたいフォルダだけをコピーしても構いません。どれも単独で動きます。1つのプロジェクトだけで使う場合は、`<project>/.agents/skills/` にコピーします。ほかのツールでは、そのツールが読むスキル用フォルダにコピーします。
 
 なお Google は 2026年6月に、無料枠と Google One の利用者向けの Gemini CLI を Antigravity CLI に置き換えました。
 
-## 候補一覧（任意）
+## 見張りリスト（任意）
 
-追いかけている製品をエージェントに伝えられます。[サンプル](skills/dev-updates-research/references/watchlist.example.md)を `~/.config/dev-updates/watchlist.md` にコピーして編集してください。
+追いかけている製品を `dev-sources` に伝えられます。[サンプル](skills/dev-sources/references/watchlist.example.md)を `~/.config/dev-updates/watchlist.md` にコピーして編集してください。
 
 ## 使い方の例
 
-> 今週の AI コーディングツールとセキュリティの更新を調べて、ニュースページにして。
+> 今週のローカル LLM の実行環境のニュースを検索して、ページを要約し、版を確かめて。
+
+> このページをしずくガラスの見た目にして、セクションごとに横スワイプの面にして。
 
 ## ライセンス
 

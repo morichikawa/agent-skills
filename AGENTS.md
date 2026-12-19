@@ -2,7 +2,7 @@
 
 ## Language
 - Skill bodies (`skills/`) are written in English.
-- Japanese translations of each `SKILL.md` live in `docs/ja/<skill-name>.md`. Update the translation in the same change as the skill.
+- Japanese translations of each `SKILL.md` live in `docs/ja/<skill-name>.md`, and of each recipe in `docs/ja/recipes/`. Update the translation in the same change.
 - `README.md` (English) and `README.ja.md` must say the same things.
 
 ## Skill format
@@ -12,9 +12,15 @@
 - A skill folder must work when copied on its own: no references to files outside it.
 - Do not use features that only one agent tool supports.
 
+## One skill, one job
+- Each skill does one task and can be used alone or combined with others. It says its input and output plainly, so the output of one can be the input of another.
+- Do not put a whole product (a news page, a schedule) into a skill. How skills combine for a product goes in `recipes/`, with a Japanese translation in `docs/ja/recipes/`.
+- Skills that pass data use Markdown blocks with English field names. Skills that make HTML use plain class names and CSS variables, so a style skill can change their look.
+- A skill with a script states the script's Content-Security-Policy hash in `SKILL.md` and in its translation. Change the script and the hash together.
+
 ## No duplicated procedures
-- Write the research procedure once, in `SKILL.md`. Genre files hold only what differs: main sources, easy-to-miss points, and genre-specific verification. A genre that needs a fixed order of checks (web3) may have a `## Procedure` section. A point that would appear in three or more genre files belongs in `SKILL.md`.
-- Adding or renaming a genre: change the genre file, its row in the `SKILL.md` table and in `docs/ja/dev-updates-research.md`, and its heading in `watchlist.example.md`.
+- Write a procedure once, in the skill that owns it. `dev-sources` genre files hold only what differs between genres: main sources, easy-to-miss points, and genre-specific verification. A genre that needs a fixed order of checks (web3) may have a `## Procedure` section. A point that would appear in three or more genre files belongs in `dev-sources/SKILL.md`.
+- Adding or renaming a genre: change the genre file, its row in `skills/dev-sources/SKILL.md` and in `docs/ja/dev-sources.md`, and its heading in `watchlist.example.md`.
 
 ## Public repository
 - Never commit API keys, tokens, e-mail addresses or other personal information.

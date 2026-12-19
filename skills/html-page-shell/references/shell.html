@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src {{script hashes, or 'none'}}; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{title}}</title>
+<style>
+{{component CSS first, then the style's CSS, then page-only rules}}
+</style>
+</head>
+<body>
+{{content}}
+{{component scripts, each in its own <script> element, at the end of <body>}}
+</body>
+</html>

@@ -1,0 +1,16 @@
+<article class="card" id="{{id}}" style="--accent:{{group colour}}">
+  <p class="card-meta"><span class="label">{{group}}</span><span class="flag action-needed">{{Action needed}}</span><time datetime="{{YYYY-MM-DD}}">{{date}}</time></p>
+  <h3>{{headline}}</h3>
+  <p class="one">{{one-line conclusion}}</p>
+  <details>
+    <summary>{{details label}}</summary>
+    <p>{{summary}}</p>
+    {{figure, if any}}
+    <div class="since"><p>{{what changed since last time}}</p></div>
+    <p>{{why it matters}}</p>
+    <ul class="links">
+      <li>{{source label}}: <a href="{{https url}}" rel="noopener noreferrer">{{source title}}</a></li>
+      <li>{{reference label}}: <a href="{{https url}}" rel="noopener noreferrer">{{reference title}}</a></li>
+    </ul>
+  </details>
+</article>
