@@ -1,9 +1,9 @@
-/* card-sheet: behaviour and neutral look. A style skill may override the --sheet-* variables. */
-:root{--sheet-bg:Canvas;--sheet-ink:CanvasText;--sheet-line:light-dark(rgba(0,0,0,.18),rgba(255,255,255,.2));--sheet-hint:GrayText}
+/* card-sheet: behaviour and look. Colours follow the design tokens (--ds-*) when present, with plain fallbacks. */
 .card-sheet-js .card:has(>details){position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;padding-inline-end:2.4em}
 .card-sheet-js .card>details{display:none}
-.card-sheet-js .card:has(>details)::after{content:"\203A";position:absolute;inset-inline-end:14px;top:50%;translate:0 -50%;font-size:1.4em;line-height:1;color:var(--sheet-hint);pointer-events:none}
-.sheet{position:fixed;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet-bg);color:var(--sheet-ink);padding:10px 18px 48px;box-sizing:border-box;-webkit-user-select:none;user-select:none}
-.sheet-close{position:sticky;top:0;float:right;z-index:1;min-height:44px;padding:0 18px;margin-inline-start:10px;border-radius:999px;border:1px solid var(--sheet-line);background:var(--sheet-bg);color:var(--sheet-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.card-sheet-js .card:has(>details)::after{content:"\203A";position:absolute;inset-inline-end:14px;top:50%;translate:0 -50%;font-size:1.4em;line-height:1;color:var(--ds-ink-sub,GrayText);pointer-events:none}
+.sheet{position:fixed;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:var(--ds-surface-solid,Canvas);color:var(--ds-ink,CanvasText);padding:10px 18px 48px;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+.sheet-close{position:sticky;top:0;float:right;z-index:1;min-height:44px;padding:0 18px;margin-inline-start:10px;border-radius:999px;border:1px solid var(--ds-line,currentColor);background:var(--ds-surface-solid,Canvas);color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .sheet-close:focus-visible{outline:3px solid Highlight;outline-offset:3px}
+.sheet h3{font-size:1.3em;line-height:1.4}
 .sheet-body a{-webkit-user-select:text;user-select:text}

@@ -1,6 +1,8 @@
 ---
 name: dev-sources
 description: Use when you need to know where to look for software development updates (releases, changelogs, deprecations, security advisories, trends) in a genre such as AI tools, local LLMs, JavaScript, cloud or Web3, and what to check there; returns a check plan of official sources, easy-to-miss points and verification rules per genre, optionally from a watchlist.
+metadata:
+  category: dev
 ---
 
 # Dev sources

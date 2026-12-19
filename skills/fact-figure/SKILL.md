@@ -1,6 +1,8 @@
 ---
 name: fact-figure
 description: Use when an explanation, card or page needs one small figure (code example, diff, flow, sequence, file tree, comparison table, bars or timeline) drawn in inline HTML or SVG from confirmed facts only.
+metadata:
+  category: ui
 ---
 
 # Fact figure
@@ -25,7 +27,7 @@ Draw one figure that makes a fact easier to grasp. Draw only what the facts conf
 | Sizes, speeds or prices side by side | bars |
 | Dates in order (deadlines, phases) | timeline |
 
-Copy the matching snippet from [snippets.html](references/snippets.html) and add [fact-figure.css](references/fact-figure.css) to the page once.
+Copy the matching snippet from [snippets.html](references/snippets.html) and add [fact-figure.css](references/fact-figure.css) to the page once. Its colours follow the page's design system through `--ds-well`, `--ds-line`, `--ds-ink-sub`, `--ds-accent`, `--ds-good` and `--ds-alert`, with plain fallbacks.
 
 ## Rules
 - Draw only confirmed facts. Do not invent API names, flags, version numbers or figures. Label illustrative code as an example in the caption.

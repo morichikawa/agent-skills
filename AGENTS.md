@@ -1,6 +1,6 @@
 # Rules for agents working in this repository
 
-**This repository is a set of components.** Every skill does one job, states its input and output, and works alone or combined with others. Products built from skills go in `recipes/`, never inside a skill. Before adding or changing a skill, read the checklist in [CONTRIBUTING.md](CONTRIBUTING.md) and start new skills from `templates/skill/SKILL.md`.
+**This repository is a set of components, from any area.** Every skill does one job, states its input and output, has a category, and works alone or combined with others. Products built from skills go in `recipes/`, never inside a skill. Looks live in design-system skills; page parts read only the shared design tokens. Before adding or changing a skill, read the checklist in [CONTRIBUTING.md](CONTRIBUTING.md) and start new skills from `templates/skill/SKILL.md`.
 
 ## Language
 - Skill bodies (`skills/`) are written in English.
@@ -9,7 +9,7 @@
 
 ## Skill format
 - Follow the Agent Skills specification: https://agentskills.io/specification
-- One folder per skill under `skills/`. Frontmatter with `name` (equal to the folder name) and `description` is required.
+- One folder per skill directly under `skills/` (no category folders). Frontmatter with `name` (equal to the folder name), `description` and `metadata.category` (from the table in CONTRIBUTING.md) is required.
 - Keep `SKILL.md` short (under 500 lines). Put details in `references/`, linked one level deep from `SKILL.md`.
 - A skill folder must work when copied on its own: no references to files outside it.
 - Do not use features that only one agent tool supports.
@@ -18,7 +18,7 @@
 - Each skill does one task and can be used alone or combined with others. Every `SKILL.md` has `## Input` and `## Output` sections, so the output of one can be the input of another.
 - When a request would put two jobs in one skill, make two skills. When it would copy part of an existing skill, use that skill instead.
 - Do not put a whole product (a news page, a schedule) into a skill. How skills combine for a product goes in `recipes/`, with a Japanese translation in `docs/ja/recipes/`.
-- Skills that pass data use Markdown blocks with English field names. Skills that make HTML use plain class names and CSS variables, so a style skill can change their look.
+- Skills that pass data use Markdown blocks with English field names. Page parts use plain class names and read only the shared design tokens (`--ds-*`, listed in CONTRIBUTING.md) with plain fallbacks. Design-system skills define every shared token and never style a part's classes.
 - A skill with a script states the script's Content-Security-Policy hash in `SKILL.md` and in its translation. Change the script and the hash together.
 
 ## No duplicated procedures

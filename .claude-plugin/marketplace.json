@@ -1,13 +1,17 @@
 {
   "name": "morichikawa-agent-skills",
-  "description": "Small Agent Skills that each do one job and combine like components: web research, summaries, verification, digests, news cards, figures, page shell, swipe panels, card sheets and the drop-glass look",
-  "owner": { "name": "morichikawa" },
+  "description": "Agent Skills from any area, each a small component with one job and a clear input and output",
+  "owner": {
+    "name": "morichikawa"
+  },
   "plugins": [
     {
       "name": "components",
       "source": "./",
-      "description": "Single-purpose skills that combine like components",
-      "author": { "name": "morichikawa" },
+      "description": "Single-purpose skills from any area that combine like components",
+      "author": {
+        "name": "morichikawa"
+      },
       "license": "MIT"
     }
   ]

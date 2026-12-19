@@ -1,5 +1,5 @@
-/* fact-figure: neutral figure styles. Colours follow currentColor and a few variables a style may override. */
-:root{--fig-soft:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07));--fig-line:light-dark(rgba(0,0,0,.16),rgba(255,255,255,.18));--fig-sub:GrayText;--fig-add:light-dark(rgba(18,165,138,.16),rgba(18,165,138,.24));--fig-del:light-dark(rgba(255,90,74,.16),rgba(255,90,74,.22))}
+/* fact-figure: figure styles. Colours follow the design tokens (--ds-*) when present, with plain fallbacks. */
+:root{--fig-soft:var(--ds-well,light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07)));--fig-line:var(--ds-line,light-dark(rgba(0,0,0,.16),rgba(255,255,255,.18)));--fig-sub:var(--ds-ink-sub,GrayText);--fig-add:color-mix(in srgb,var(--ds-good,#12a58a) 20%,transparent);--fig-del:color-mix(in srgb,var(--ds-alert,#ff5a4a) 20%,transparent)}
 .fig pre{overflow-x:auto;font-size:13px;line-height:1.5;margin:0;overflow-wrap:normal}
 .fig figcaption{font-size:13px;color:var(--fig-sub);margin-top:8px}
 .fig-diff .add{display:block;background:var(--fig-add)}.fig-diff .del{display:block;background:var(--fig-del)}
@@ -13,8 +13,8 @@
 .fig svg{max-width:100%;height:auto;fill:none;stroke:currentColor}
 .fig svg text{fill:currentColor;stroke:none;font-size:13px}
 .fig-bars div{display:grid;grid-template-columns:8em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
-.fig-bars i{display:block;height:14px;border-radius:999px;background:var(--accent,currentColor)}
+.fig-bars i{display:block;height:14px;border-radius:999px;background:var(--accent,var(--ds-accent,currentColor))}
 .fig-bars em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
 .fig-timeline{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;list-style:none;padding:0;margin:0}
-.fig-timeline li{flex:1 1 120px;background:var(--fig-soft);border-radius:12px;padding:8px 10px;box-shadow:inset 0 -3px 0 var(--accent,currentColor)}
+.fig-timeline li{flex:1 1 120px;background:var(--fig-soft);border-radius:12px;padding:8px 10px;box-shadow:inset 0 -3px 0 var(--accent,var(--ds-accent,currentColor))}
 .fig-timeline b{display:block}

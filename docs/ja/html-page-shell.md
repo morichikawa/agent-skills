@@ -4,6 +4,7 @@
 
 - name: html-page-shell
 - description: 外から何も読み込まず、厳しい Content-Security-Policy を持ち、明暗の両テーマとスマホ優先に対応した、1ファイルで完結する安全な HTML を作り、部品の HTML、スタイル、スクリプトをそこに組み込みたいときに使う。
+- category: ui
 
 ---
 
@@ -13,14 +14,14 @@
 
 ## 入力
 - **中身**: body に置く HTML。例: `news-cards` のカード。
-- **部品**（任意）: ほかのスキルの CSS とスクリプト（例: `swipe-panels`、`card-sheet`、`fact-figure`）と見た目（例: `drop-glass-style`）。
+- **部品**（任意）: ほかのスキルの CSS とスクリプト（例: `swipe-panels`、`card-sheet`、`fact-figure`）とデザインの決まり（例: `drop-glass-style`）。
 - **タイトル、言語**、**ファイル名**（任意）。
 
 ## 組み立て
 [shell.html](../../skills/html-page-shell/references/shell.html) から始める。
 
 1. `lang` と `<title>` をページの言語で入れる。タイトルに日付が要れば、今日の日付は実行環境から取得する。
-2. 1つの `<style>` の中に、部品の CSS、見た目の CSS、このページだけのルールの順で入れる。
+2. 1つの `<style>` の中に、デザインの決まりのトークン、部品の CSS、デザインの決まりの要素のスタイル、このページだけのルールの順で入れる。
 3. 中身を `<body>` に入れる。
 4. スクリプト: 各部品のスクリプトファイルを、**ファイルのまま**、`<script>` と `</script>` の間に貼り、`<body>` の最後に置く。Content-Security-Policy の `script-src` に各スクリプトのハッシュ（部品のスキルに書いてある）を空白で区切って並べる。スクリプトが無ければ `script-src 'none'` にする。スクリプトを変えたら、タグの間の文字列の SHA-256 を base64 にしたものを `'sha256-...'` と書いて、ハッシュを計算し直す。
 5. スクリプトが使うラベルは `<html>` のデータ属性に置く（例: `card-sheet` の `data-close`）。

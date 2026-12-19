@@ -1,6 +1,8 @@
 ---
 name: web-page-summary
 description: Use when you need to read one or more web pages and turn each into a short, faithful summary with its key facts (dates, versions, numbers, status) and the page's own links, without adding anything the page does not say.
+metadata:
+  category: research
 ---
 
 # Web page summary

@@ -1,6 +1,8 @@
 ---
 name: card-sheet
 description: Use when cards on a page should show only a short face and open, on tap, into a full detail view that grows from the card's position and closes back into it (by Close, double-tap, pulling down, Escape or a tab).
+metadata:
+  category: ui
 ---
 
 # Card sheet
@@ -29,7 +31,7 @@ Any element with `class="card"` whose direct child is a `<details>`:
 The sheet covers the card's frame: the nearest ancestor with `data-sheet-frame`, else the nearest `<main>`, else the window.
 
 ## Add to the page
-- CSS: [card-sheet.css](references/card-sheet.css), before any style's CSS.
+- CSS: [card-sheet.css](references/card-sheet.css), after the design system's tokens and before its element styles.
 - Script: [card-sheet.js](references/card-sheet.js), pasted unchanged at the end of `<body>`. Its Content-Security-Policy hash is `'sha256-KNkMuRrtmTQr2cZE9n2vY27+dLNEJkONiDkjPUrYymQ='`.
 
 ## What the script does
@@ -42,7 +44,7 @@ The sheet covers the card's frame: the nearest ancestor with `data-sheet-frame`,
 Without the script, each card's `<details>` opens in place.
 
 ## Look
-Variables: `--sheet-bg`, `--sheet-ink`, `--sheet-line`, `--sheet-hint`. A style skill may set them.
+Follows the page's design system (for example `drop-glass-style`) through its tokens: `--ds-surface-solid`, `--ds-ink`, `--ds-ink-sub`, `--ds-line`. Without one, the browser's own colours are used.
 
 ## Rules
 - Do not edit the script; if you must, recompute its hash.

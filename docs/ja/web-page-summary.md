@@ -4,6 +4,7 @@
 
 - name: web-page-summary
 - description: 1つ以上の Web ページを読んで、それぞれを短く正確な要約と大事な事実（日付、版、数字、段階）、ページ内のリンクにまとめたいときに使う。ページに書いていないことは足さない。
+- category: research
 
 ---
 

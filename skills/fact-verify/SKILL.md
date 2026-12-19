@@ -1,6 +1,8 @@
 ---
 name: fact-verify
 description: Use when you need to check claims (releases, versions, dates, prices, incidents, statuses) against primary sources before publishing or acting on them, and mark each one verified, unverified or contradicted.
+metadata:
+  category: research
 ---
 
 # Fact verify

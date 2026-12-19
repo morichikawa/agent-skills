@@ -1,6 +1,8 @@
 ---
 name: swipe-panels
 description: Use when a page should show several sections as side-by-side panels you swipe between, with a scrolling row of tabs whose indicator follows the swipe (optionally a liquid "drop" indicator), and optionally fill the screen like an app.
+metadata:
+  category: ui
 ---
 
 # Swipe panels
@@ -35,7 +37,7 @@ The markup below filled with the sections, plus the CSS and script to add to the
 - Full screen (optional): add `class="panels-full"` to `<html>`. The page then fits the screen; only the panels scroll. Put the header and tabs before `.panels` as direct children of `<body>`.
 
 ## Add to the page
-- CSS: [swipe-panels.css](references/swipe-panels.css), before any style's CSS.
+- CSS: [swipe-panels.css](references/swipe-panels.css), after the design system's tokens and before its element styles.
 - Script: [swipe-panels.js](references/swipe-panels.js), pasted unchanged at the end of `<body>`. Its Content-Security-Policy hash is `'sha256-qvsxpszjQ9suyiWXishBOiK01msWYmkt4pGa0tMcQ7o='`.
 
 ## What the script does
@@ -47,7 +49,7 @@ The markup below filled with the sections, plus the CSS and script to add to the
 Without the script, panels still swipe and tabs still link to panels.
 
 ## Look
-Change the look through variables, or let a style skill (for example `drop-glass-style`) set them: `--panel-max`, `--panel-tab-bg`, `--panel-tab-line`, `--panel-tab-on`, `--panel-tab-ink`.
+Follows the page's design system (for example `drop-glass-style`) through its tokens: `--ds-bar`, `--ds-bar-blur`, `--ds-on-ground`, `--ds-accent`, `--ds-accent-fill`, `--ds-on-accent`, `--ds-ease`. Without one, plain fallbacks are used. `--panel-max` sets the maximum width.
 
 ## Rules
 - Do not edit the script; if you must, recompute its hash.

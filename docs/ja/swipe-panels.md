@@ -4,6 +4,7 @@
 
 - name: swipe-panels
 - description: ページのいくつかのセクションを、横に並べてスワイプで行き来する面にし、スワイプに合わせて印が動く横スクロールのタブ（任意で液体の「しずく」の印）を付け、必要ならアプリのように画面いっぱいにしたいときに使う。
+- category: ui
 
 ---
 
@@ -39,7 +40,7 @@
 - 画面いっぱい（任意）: `<html>` に `class="panels-full"` を付ける。ページが画面に収まり、面だけがスクロールする。ヘッダーとタブは `.panels` の前に、`<body>` の直下の子として置く。
 
 ## ページに足すもの
-- CSS: [swipe-panels.css](../../skills/swipe-panels/references/swipe-panels.css)。見た目の CSS より前に。
+- CSS: [swipe-panels.css](../../skills/swipe-panels/references/swipe-panels.css)。デザインの決まりのトークンのあと、要素のスタイルの前に。
 - スクリプト: [swipe-panels.js](../../skills/swipe-panels/references/swipe-panels.js)。変えずに `<body>` の最後に貼る。Content-Security-Policy のハッシュは `'sha256-qvsxpszjQ9suyiWXishBOiK01msWYmkt4pGa0tMcQ7o='`。
 
 ## スクリプトがすること
@@ -51,7 +52,7 @@
 スクリプトが無くても、面はスワイプでき、タブは面へのリンクとして動く。
 
 ## 見た目
-変数で変える。見た目のスキル（例: `drop-glass-style`）が決めてもよい: `--panel-max`、`--panel-tab-bg`、`--panel-tab-line`、`--panel-tab-on`、`--panel-tab-ink`。
+ページのデザインの決まり（例: `drop-glass-style`）のトークンに従う: `--ds-bar`、`--ds-bar-blur`、`--ds-on-ground`、`--ds-accent`、`--ds-accent-fill`、`--ds-on-accent`、`--ds-ease`。無ければ素の色を使う。最大幅は `--panel-max` で決める。
 
 ## 決まり
 - スクリプトは変えない。どうしても変えるならハッシュを計算し直す。

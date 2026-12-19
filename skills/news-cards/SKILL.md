@@ -1,11 +1,13 @@
 ---
 name: news-cards
 description: Use when you need to turn a list of items (headline, conclusion, summary, links, flags) into HTML news cards that show a headline and one-line conclusion and fold the rest into details, ready to place in any page.
+metadata:
+  category: ui
 ---
 
 # News cards
 
-Write one `<article class="card">` per item. The cards carry content only; the page layout, look and behaviour come from other skills (for example `html-page-shell`, `drop-glass-style`, `swipe-panels`, `card-sheet`).
+Write one `<article class="card">` per item. The cards carry content; the page layout, design and behaviour come from other skills (for example `html-page-shell`, `drop-glass-style`, `swipe-panels`, `card-sheet`).
 
 ## Input
 A list of items. The `info-digest` output works as is. Each item needs at least a headline, a conclusion or summary, and links. Used if present: `id`, group, `flags`, `status`, `date`, `summary`, `why`, `since-last`, `sources`, `references`, `figure`, and for trends `spreading`, `reasons`, `counterarguments`.
@@ -41,4 +43,4 @@ Item text may come from untrusted web pages.
 - No inline scripts or event attributes.
 
 ## Output
-The cards' HTML, in the input order. If a page also needs plain styles for the meta row and links, add [card.css](references/card.css).
+The cards' HTML, in the input order, and [card.css](references/card.css) for the page. Its colours follow the page's design system through `--ds-accent`, `--ds-new`, `--ds-alert`, `--ds-follow`, `--ds-ink-sub` and `--ds-well`, with plain fallbacks.

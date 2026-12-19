@@ -4,6 +4,7 @@
 
 - name: fact-figure
 - description: 説明、カード、ページに、確かな事実だけから描く小さな図（コード例、差分、流れ、やりとり、ファイル構成、比較表、棒、年表）を、インラインの HTML か SVG で1つ入れたいときに使う。
+- category: ui
 
 ---
 
@@ -29,7 +30,7 @@
 | 大きさ、速さ、価格の並べ比べ | 棒 |
 | 順に並ぶ日付（期限、段階） | 年表 |
 
-[snippets.html](../../skills/fact-figure/references/snippets.html) から合うひな形を写し、ページに [fact-figure.css](../../skills/fact-figure/references/fact-figure.css) を1回だけ入れる。
+[snippets.html](../../skills/fact-figure/references/snippets.html) から合うひな形を写し、ページに [fact-figure.css](../../skills/fact-figure/references/fact-figure.css) を1回だけ入れる。色はページのデザインの決まりの `--ds-well`、`--ds-line`、`--ds-ink-sub`、`--ds-accent`、`--ds-good`、`--ds-alert` に従い、無ければ素の色を使う。
 
 ## 決まり
 - 確かな事実だけを描く。API の名前、フラグ、版、数字を作らない。説明用のコードは、図の説明に例と書く。

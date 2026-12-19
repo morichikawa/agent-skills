@@ -1,6 +1,8 @@
 ---
 name: web-search
 description: Use when you need to find web pages about a topic, question or product, optionally within a period, and want a deduplicated list of candidate pages (not yet read or verified) to hand to a summarizing or verifying step.
+metadata:
+  category: research
 ---
 
 # Web search

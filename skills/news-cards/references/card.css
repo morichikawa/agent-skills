@@ -1,9 +1,11 @@
-/* news-cards: plain defaults. A style skill may restyle .label and .flag. */
+/* news-cards: colours follow the design tokens (--ds-*) when present, with plain fallbacks. */
 .card-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;font-size:13px}
-.card-meta time{opacity:.75}
-.label,.flag{border-radius:999px;padding:2px 10px;font-weight:700;border:1px solid currentColor}
-.flag.action-needed{color:#d1242f}.flag.new{color:#1f6feb}.flag.follow-up{color:#8250df}
-.flag.unverified{border-style:dashed;opacity:.8}
+.card-meta time{color:var(--ds-ink-sub,inherit);opacity:.9}
+.label,.flag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700}
+.label{background:color-mix(in srgb,var(--accent,var(--ds-accent,#1f6feb)) 20%,transparent);border:1px solid color-mix(in srgb,var(--accent,var(--ds-accent,#1f6feb)) 45%,transparent)}
+.flag{color:#fff;background:var(--ds-ink-sub,#57606a)}
+.flag.new{background:var(--ds-new,#1f6feb)}.flag.action-needed{background:var(--ds-alert,#d1242f)}.flag.follow-up{background:var(--ds-follow,#8250df)}
+.flag.unverified{background:none;color:var(--ds-ink-sub,inherit);border:1px dashed currentColor}
 .card .one{margin:4px 0 0;font-weight:700}
-.since{border-inline-start:3px solid currentColor;padding-inline-start:10px;margin:10px 0}
+.since{background:var(--ds-well,transparent);border-inline-start:3px solid var(--accent,var(--ds-accent,currentColor));border-radius:12px;padding:6px 12px;margin:10px 0}
 .links{font-size:13px;padding-inline-start:1.2rem}

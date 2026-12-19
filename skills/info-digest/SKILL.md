@@ -1,6 +1,8 @@
 ---
 name: info-digest
 description: Use when you have collected many notes, page summaries or findings and need to merge duplicates, keep only what fits the period and topics, rank and group what is left, and write each item as a short structured entry with a one-line conclusion, plus a few-line overview of the whole.
+metadata:
+  category: research
 ---
 
 # Info digest

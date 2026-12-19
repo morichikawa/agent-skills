@@ -4,12 +4,13 @@
 
 - name: news-cards
 - description: 項目の一覧（見出し、結論、要約、リンク、印）を、見出しと一行の結論だけを見せて残りを詳細に折りたたむ HTML のニュースカードにし、どのページにも置けるようにしたいときに使う。
+- category: ui
 
 ---
 
 # ニュースカード
 
-項目ごとに `<article class="card">` を1つ書く。カードは中身だけを持つ。ページの構成、見た目、動きはほかのスキル（例: `html-page-shell`、`drop-glass-style`、`swipe-panels`、`card-sheet`）が受け持つ。
+項目ごとに `<article class="card">` を1つ書く。カードは中身を持つ。ページの構成、デザイン、動きはほかのスキル（例: `html-page-shell`、`drop-glass-style`、`swipe-panels`、`card-sheet`）が受け持つ。
 
 ## 入力
 項目の一覧。`info-digest` の出力はそのまま使える。各項目には少なくとも見出し、結論か要約、リンクが必要。あれば使うもの: `id`、区分、`flags`、`status`、`date`、`summary`、`why`、`since-last`、`sources`、`references`、`figure`、流行りの項目では `spreading`、`reasons`、`counterarguments`。
@@ -45,4 +46,4 @@
 - インラインのスクリプトやイベント属性は使わない。
 
 ## 出力
-入力の順のカードの HTML。印の行やリンクの素の見た目もページに必要なら、[card.css](../../skills/news-cards/references/card.css) を足す。
+入力の順のカードの HTML と、ページに足す [card.css](../../skills/news-cards/references/card.css)。色はページのデザインの決まりの `--ds-accent`、`--ds-new`、`--ds-alert`、`--ds-follow`、`--ds-ink-sub`、`--ds-well` に従い、無ければ素の色を使う。

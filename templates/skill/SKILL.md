@@ -1,6 +1,8 @@
 ---
 name: {{skill-name, same as the folder}}
 description: Use when {{the one task this skill does, and when to pick it}}.
+metadata:
+  category: {{research | writing | design | ui | dev | data | automation | life}}
 ---
 
 # {{Skill title}}

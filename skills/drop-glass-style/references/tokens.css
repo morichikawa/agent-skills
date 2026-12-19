@@ -1,0 +1,29 @@
+/* drop-glass design tokens. Parts read the --ds-* names; put this file first in the page's <style>. */
+:root{color-scheme:light dark;interpolate-size:allow-keywords;
+  /* shared token names (every design-system skill defines these) */
+  --ds-font:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",system-ui,sans-serif;
+  --ds-ground:light-dark(#0b3a46,#05171d);
+  --ds-on-ground:#f2fffd;
+  --ds-on-ground-sub:rgba(242,255,253,.74);
+  --ds-surface:light-dark(rgba(255,255,255,.88),rgba(14,40,48,.84));
+  --ds-surface-solid:light-dark(#f7fdfc,#0f2a32);
+  --ds-well:light-dark(rgba(11,58,70,.07),rgba(0,0,0,.26));
+  --ds-ink:light-dark(#0c2930,#e9f8f7);
+  --ds-ink-sub:light-dark(#406872,#9fc6c9);
+  --ds-line:light-dark(rgba(11,58,70,.16),rgba(255,255,255,.14));
+  --ds-accent:#2ad4c4;
+  --ds-accent-fill:linear-gradient(170deg,#9ff3e8,#2ad4c4);
+  --ds-on-accent:#04262c;
+  --ds-new:#4f6bff;--ds-alert:#ff5a4a;--ds-follow:#9a7cff;--ds-good:#12a58a;
+  --ds-bar:light-dark(rgba(11,58,70,.55),rgba(5,23,29,.6));--ds-bar-blur:6px;
+  --ds-radius:26px;
+  --ds-shadow:0 6px 14px -8px rgba(0,20,26,.45),inset 0 1px 0 light-dark(#fff,rgba(160,240,232,.35));
+  --ds-ease:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077 20.4%,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+  /* drop-glass only */
+  --dg-glow1:light-dark(rgba(42,212,196,.55),rgba(42,212,196,.32));--dg-glow2:light-dark(rgba(255,122,107,.45),rgba(255,122,107,.26));--dg-glow3:light-dark(rgba(79,107,255,.42),rgba(79,107,255,.28));
+  --dg-surface-2:light-dark(rgba(255,255,255,.62),rgba(20,52,62,.6));--dg-rim:light-dark(#fff,rgba(160,240,232,.35));
+  --accent:var(--ds-accent)}
+@supports not (transition-timing-function:linear(0,1)){:root{--ds-ease:cubic-bezier(.34,1.56,.64,1)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--ds-ground:#0b3a46;--ds-surface:rgba(255,255,255,.86);--ds-surface-solid:#f7fdfc;--ds-ink:#0c2930;--ds-ink-sub:#406872;--ds-well:rgba(11,58,70,.07);--ds-line:rgba(11,58,70,.16);--ds-bar:rgba(11,58,70,.55);--dg-surface-2:rgba(255,255,255,.62);--dg-rim:#fff;--dg-glow1:rgba(42,212,196,.55);--dg-glow2:rgba(255,122,107,.45);--dg-glow3:rgba(79,107,255,.42)}}
+@media (prefers-reduced-transparency:reduce){:root{--ds-surface:light-dark(#f4fbfa,#0f2a32);--dg-surface-2:light-dark(#e6f4f2,#163640);--ds-bar:var(--ds-ground);--ds-bar-blur:0px}}

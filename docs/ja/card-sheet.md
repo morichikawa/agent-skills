@@ -4,6 +4,7 @@
 
 - name: card-sheet
 - description: ページのカードには短い表だけを見せ、タップするとカードの位置から広がる全面の詳細の画面を開き、閉じるとカードへ戻るようにしたいときに使う（閉じる、ダブルタップ、下に引く、Escape、タブのどれでも閉じる）。
+- category: ui
 
 ---
 
@@ -33,7 +34,7 @@
 詳細の画面は、カードの枠を覆う。枠は `data-sheet-frame` を持ついちばん近い祖先、なければいちばん近い `<main>`、なければ画面全体。
 
 ## ページに足すもの
-- CSS: [card-sheet.css](../../skills/card-sheet/references/card-sheet.css)。見た目の CSS より前に。
+- CSS: [card-sheet.css](../../skills/card-sheet/references/card-sheet.css)。デザインの決まりのトークンのあと、要素のスタイルの前に。
 - スクリプト: [card-sheet.js](../../skills/card-sheet/references/card-sheet.js)。変えずに `<body>` の最後に貼る。Content-Security-Policy のハッシュは `'sha256-KNkMuRrtmTQr2cZE9n2vY27+dLNEJkONiDkjPUrYymQ='`。
 
 ## スクリプトがすること
@@ -46,7 +47,7 @@
 スクリプトが無ければ、各カードの `<details>` がその場で開く。
 
 ## 見た目
-変数: `--sheet-bg`、`--sheet-ink`、`--sheet-line`、`--sheet-hint`。見た目のスキルが決めてもよい。
+ページのデザインの決まり（例: `drop-glass-style`）のトークンに従う: `--ds-surface-solid`、`--ds-ink`、`--ds-ink-sub`、`--ds-line`。無ければブラウザの色を使う。
 
 ## 決まり
 - スクリプトは変えない。どうしても変えるならハッシュを計算し直す。
